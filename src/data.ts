@@ -109,6 +109,29 @@ export const STEPS = [
   { t: "La mantenemos", d: "Nos escribes un cambio y lo hacemos. Cada mes te contamos qué hemos tocado." },
 ];
 
+export const FAQ = [
+  {
+    q: "¿El dominio es mío?",
+    a: "Sí. Se registra a tu nombre y es tuyo siempre, también si un día dejas de trabajar con nosotros.",
+  },
+  {
+    q: "¿Qué incluye el mantenimiento de 29 € al mes?",
+    a: "Cambios de horario, carta, precios y fotos cuando los necesites. Nos los pides por WhatsApp y cada mes te contamos qué hemos tocado.",
+  },
+  {
+    q: "¿Y si necesito reservas online, tienda o zona de clientes?",
+    a: "Se presupuestan aparte, con el precio cerrado antes de empezar. Senda, por ejemplo, es una tienda online completa con carrito y pago.",
+  },
+  {
+    q: "¿Tenemos que quedar o hacer llamadas?",
+    a: "No hace falta. Todo va por WhatsApp: nos cuentas tu negocio, te pasamos precio y revisas la web en tu móvil antes de publicarla.",
+  },
+  {
+    q: "¿Qué necesitáis de mí?",
+    a: "Tus fotos y lo que quieras contar: horario, carta o servicios, y cómo llegar. Con eso preparamos la web con tus palabras.",
+  },
+];
+
 export const FACTS = [
   ["Vilanova i la Geltrú", "de aquí"],
   ["Un solo canal", "WhatsApp"],

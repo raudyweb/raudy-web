@@ -5,7 +5,7 @@ import Marquee from "../components/Marquee";
 import Works from "../components/Works";
 import MobileBar from "../components/MobileBar";
 import Star from "../components/Star";
-import { PRICES, STEPS, WHATSAPP, EMAIL, wa } from "../data";
+import { PRICES, STEPS, FAQ, WHATSAPP, EMAIL, wa } from "../data";
 import { useReveal, useScrollProgress } from "../motion";
 import { Link } from "react-router-dom";
 
@@ -87,6 +87,24 @@ export default function Home() {
           </div>
         </section>
 
+
+        {/* ---------- PREGUNTAS ---------- */}
+        <section id="preguntas" className="border-t border-line py-24 md:py-32">
+          <div className="mx-auto grid max-w-wrap gap-10 px-6 md:grid-cols-[1fr_1.4fr]">
+            <h2 className="h2" data-reveal>Lo que nos suelen preguntar.</h2>
+            <div className="faq" data-reveal>
+              {FAQ.map((f) => (
+                <details key={f.q}>
+                  <summary>
+                    {f.q}
+                    <Star className="faq-star h-3.5 w-3.5 shrink-0" />
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* ---------- QUIÉNES ---------- */}
         <section className="border-t border-line py-24 md:py-32">

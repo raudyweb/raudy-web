@@ -275,6 +275,20 @@
   .steps .num { background: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), #fff); border-color: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--line)); color: color-mix(in srgb, #fff calc(var(--on) * 100%), var(--soft)); }
 }
 
+/* ============ Preguntas ============ */
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 22px 0; font-size: clamp(19px, 1.8vw, 22px); font-weight: 600; letter-spacing: -0.01em;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq-star { transition: transform 250ms var(--ease-out); }
+.faq details[open] .faq-star { transform: rotate(45deg); }
+.faq details p { color: var(--soft); max-width: 40em; padding: 0 0 24px; }
+.faq details[open] p { animation: fade-up 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .faq summary:hover .faq-star { transform: rotate(45deg); } }
+
 /* ============ Quiénes: las palabras se encienden al leer ============ */
 .about-big { font-size: clamp(30px, 3.6vw, 48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; --p: 0; }
 .about-big span { opacity: calc(0.15 + 0.85 * clamp(0, var(--p) * (var(--n) + 3) - var(--i) - 2, 1)); }
