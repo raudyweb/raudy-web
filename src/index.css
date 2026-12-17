@@ -311,7 +311,7 @@
     transform: translate3d(0, calc(100% + 24px), 0); transition: transform 300ms var(--ease-out);
   }
   .mobile-bar.is-shown { transform: none; }
-  .mobile-bar .btn { box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.15); }
+  .mobile-bar .btn { box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.45); border: 1.5px solid rgba(255, 255, 255, 0.55); }
 }
 
 /* ============ Saltar al contenido (teclado) ============ */
