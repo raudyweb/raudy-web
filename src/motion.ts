@@ -4,7 +4,7 @@ export const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Muestra los bloques con data-reveal cuando entran en pantalla (mismo sistema que Restart). */
-export function useReveal() {
+export function useReveal(key?: unknown) {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)"));
     const show = (el: HTMLElement) => el.classList.add("is-visible");
@@ -25,7 +25,7 @@ export function useReveal() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [key]);
 }
 
 /**

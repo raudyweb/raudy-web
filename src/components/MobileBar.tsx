@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { WHATSAPP } from "../data";
+import { useContent } from "../data";
 
 /**
  * Botón de WhatsApp fijo abajo en el móvil: aparece cuando el botón de la
@@ -7,6 +7,7 @@ import { WHATSAPP } from "../data";
  */
 export default function MobileBar() {
   const [show, setShow] = useState(false);
+  const { t, whatsapp } = useContent();
   useEffect(() => {
     const cta = document.querySelector(".hero-cta");
     const contact = document.querySelector("#contacto");
@@ -27,8 +28,8 @@ export default function MobileBar() {
   }, []);
   return (
     <div className={`mobile-bar ${show ? "is-shown" : ""}`} aria-hidden={!show}>
-      <a className="btn w-full" href={WHATSAPP} tabIndex={show ? 0 : -1}>
-        Escríbenos por WhatsApp
+      <a className="btn w-full" href={whatsapp} tabIndex={show ? 0 : -1}>
+        {t.ui.mobileBar}
       </a>
     </div>
   );

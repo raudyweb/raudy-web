@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Star from "./Star";
 import CaseStudy from "./CaseStudy";
-import { CASES, wa } from "../data";
+import { wa, useContent } from "../data";
 import { useMedia } from "../motion";
 
 /**
@@ -10,11 +10,12 @@ import { useMedia } from "../motion";
  * En móvil o con "reducir movimiento" se muestran las tarjetas normales.
  */
 export default function Works() {
+  const { cases } = useContent();
   const pinned = useMedia("(min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
   if (!pinned) {
     return (
       <div className="mx-auto max-w-wrap px-6">
-        {CASES.map((c, i) => (
+        {cases.map((c, i) => (
           <CaseStudy key={c.n} c={c} flip={i % 2 === 1} />
         ))}
       </div>
@@ -30,6 +31,7 @@ function PinnedWorks() {
   const track = useRef<HTMLDivElement>(null);
   const pages = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState(0);
+  const { t, cases: CASES } = useContent();
   const n = CASES.length;
 
   useEffect(() => {
@@ -76,7 +78,7 @@ function PinnedWorks() {
       <div className="works-sticky">
         <div className="works-grid mx-auto max-w-wrap px-6">
           <div className="works-side">
-            <nav className="works-names" aria-label="Trabajos">
+            <nav className="works-names" aria-label={t.ui.worksNav}>
               {CASES.map((w, i) => (
                 <button key={w.n} type="button" className={i === active ? "is-active" : ""} aria-current={i === active || undefined} onClick={() => goTo(i)}>
                   {w.name}
@@ -100,7 +102,7 @@ function PinnedWorks() {
                     ))}
                   </ul>
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <a className="btn btn-sm btn-light" href={wa(w.ask)} tabIndex={i === active ? 0 : -1}>Quiero una así</a>
+                    <a className="btn btn-sm btn-light" href={wa(w.ask)} tabIndex={i === active ? 0 : -1}>{t.ui.want}</a>
                     <a className="go" href={w.url} target="_blank" rel="noopener" tabIndex={i === active ? 0 : -1}>
                       {w.linkText}
                     </a>
@@ -121,7 +123,7 @@ function PinnedWorks() {
                     className={`works-page ${i === active ? "is-active" : ""}`}
                     style={{ ["--shift" as string]: ((1 - FRAME * (640 / w.fullH)) * 100).toFixed(3) }}
                   >
-                    <img src={w.full} alt={i === active ? `Web de ${w.name} entera, recorrida al hacer scroll` : ""} width={640} height={w.fullH} loading={i === 0 ? "eager" : "lazy"} />
+                    <img src={w.full} alt={i === active ? t.ui.shotAlt(w.name) : ""} width={640} height={w.fullH} loading={i === 0 ? "eager" : "lazy"} />
                   </div>
                 ))}
               </div>
@@ -132,7 +134,7 @@ function PinnedWorks() {
               ))}
             </div>
             <div className="works-progress" aria-hidden="true"><span /></div>
-            <p className="works-hint"><Star className="h-2.5 w-2.5" />Sigue bajando: cada web se recorre entera</p>
+            <p className="works-hint"><Star className="h-2.5 w-2.5" />{t.ui.worksHint}</p>
           </div>
         </div>
       </div>

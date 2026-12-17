@@ -1,12 +1,13 @@
 import { useState } from "react";
 import Star from "./Star";
-import { wa, type Case } from "../data";
+import { wa, useContent, type Case } from "../data";
 import { useScrollProgress } from "../motion";
 
 export default function CaseStudy({ c, flip }: { c: Case; flip: boolean }) {
   const shots = useScrollProgress<HTMLDivElement>("enter");
   // En móvil no hay ratón: un toque recorre la web y otro la devuelve arriba
   const [playing, setPlaying] = useState(false);
+  const { t } = useContent();
   return (
     <article className={`case ${c.dark ? "case-dark" : "case-light"} ${flip ? "flip" : ""}`}>
       <div className="case-text" data-reveal>
@@ -24,13 +25,13 @@ export default function CaseStudy({ c, flip }: { c: Case; flip: boolean }) {
           ))}
         </ul>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a className="btn btn-sm btn-light" href={wa(c.ask)}>Quiero una así</a>
+          <a className="btn btn-sm btn-light" href={wa(c.ask)}>{t.ui.want}</a>
           <a className="go" href={c.url} target="_blank" rel="noopener">{c.linkText}</a>
         </div>
         <p className="hint">
           <Star className="h-2.5 w-2.5" />
-          <span className="mouse">Pasa el ratón por la captura para recorrer la web</span>
-          <span className="touch">Toca la captura para recorrer la web</span>
+          <span className="mouse">{t.ui.hintMouse}</span>
+          <span className="touch">{t.ui.hintTouch}</span>
         </p>
       </div>
       <div ref={shots} className="shots">
@@ -40,7 +41,7 @@ export default function CaseStudy({ c, flip }: { c: Case; flip: boolean }) {
             className="screen"
             role="button"
             aria-pressed={playing}
-            aria-label={`Recorrer la web de ${c.name}`}
+            aria-label={t.ui.tapLabel(c.name)}
             tabIndex={0}
             onClick={() => setPlaying((v) => !v)}
             onKeyDown={(e) => {
@@ -52,7 +53,7 @@ export default function CaseStudy({ c, flip }: { c: Case; flip: boolean }) {
             style={{ backgroundImage: `url(${c.full})`, ["--dur" as string]: c.dur }}
           />
         </div>
-        <div className="phone"><img src={c.mobile} alt={`Web de ${c.name} en el móvil`} width={488} height={c.mobileH} loading="lazy" /></div>
+        <div className="phone"><img src={c.mobile} alt={t.ui.mobileAlt(c.name)} width={488} height={c.mobileH} loading="lazy" /></div>
       </div>
     </article>
   );

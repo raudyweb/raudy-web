@@ -11,6 +11,7 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <Routes>
         <Route path="/privacidad" element={<Privacidad />} />
+        <Route path="/ca/privacitat" element={<Privacidad />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </BrowserRouter>

@@ -65,6 +65,9 @@
   transform: scaleX(0); transform-origin: right; transition: transform 250ms var(--ease-out);
 }
 .logo-star { transition: transform 500ms var(--ease-out); }
+.lang { display: inline-flex; gap: 2px; font-size: 13px; font-weight: 600; }
+.lang a { padding: 4px 6px; border-radius: 6px; color: var(--soft); transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out); }
+.lang a[aria-current] { color: var(--ink); background: #efefef; }
 
 /* ============ Botones ============ */
 .btn {

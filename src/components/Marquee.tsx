@@ -1,10 +1,11 @@
 import Star from "./Star";
-import { FACTS } from "../data";
+import { useContent } from "../data";
 
 export default function Marquee() {
+  const { t } = useContent();
   const row = (hidden: boolean) => (
     <ul className="marquee-row" aria-hidden={hidden || undefined}>
-      {FACTS.map(([b, s]) => (
+      {t.facts.map(([b, s]) => (
         <li key={b}>
           <b>{b}</b> · {s}
           <Star className="h-3 w-3" />
