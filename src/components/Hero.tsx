@@ -35,16 +35,16 @@ export default function Hero() {
       <div className="mx-auto max-w-wrap px-6">
         <div className="stage" aria-label="Tres webs hechas por Raudy">
           <div className="layer l1"><div className="in">
-            <Win domain="sendaoficial.com" src="/img/senda-web.jpg" alt="Portada de la tienda online de Senda" w={1265} h={790} />
+            <Win domain="sendaoficial.com" src="/img/senda-web.webp" alt="Portada de la tienda online de Senda" w={1265} h={790} />
           </div></div>
           <div className="layer l3"><div className="in">
-            <Win domain="Ataraxia · Sant Boi" src="/img/ataraxia-web.jpg" alt="Portada de la web de Ataraxia" w={1025} h={640} />
+            <Win domain="Ataraxia · Sant Boi" src="/img/ataraxia-web.webp" alt="Portada de la web de Ataraxia" w={1025} h={640} />
           </div></div>
           <div className="layer l2"><div className="in">
-            <Win domain="restartbrunchcoffee.com" src="/img/restart-web.jpg" alt="Portada de la web de Restart Brunch & Coffee" w={1265} h={790} />
+            <Win domain="restartbrunchcoffee.com" src="/img/restart-web.webp" alt="Portada de la web de Restart Brunch & Coffee" w={1265} h={790} />
           </div></div>
           <div className="layer lp"><div className="in">
-            <div className="phone"><img src="/img/restart-movil.jpg" alt="La web de Restart en el móvil" width={488} height={803} /></div>
+            <div className="phone"><img src="/img/restart-movil.webp" alt="La web de Restart en el móvil" width={488} height={803} /></div>
           </div></div>
         </div>
       </div>
