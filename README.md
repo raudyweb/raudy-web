@@ -8,10 +8,10 @@ npm install
 npm run dev
 ```
 
-## Publicar en Cloudflare Pages
+## Publicar en Cloudflare (Workers)
 - Comando de build: `npm run build`
-- Carpeta de salida: `dist`
-- `public/_redirects` hace que /privacidad funcione al recargar.
+- Comando de despliegue: `npx wrangler deploy` (lee `wrangler.jsonc`, que publica la carpeta `dist`)
+- `wrangler.jsonc` hace que /privacidad funcione también al recargar la página.
 
 ## Dónde está cada cosa
 - `src/data.ts`: todos los textos de trabajos, precios y pasos. Para añadir un cliente nuevo, se añade un bloque en `CASES`.

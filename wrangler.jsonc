@@ -1,0 +1,10 @@
+{
+  // Publicación en Cloudflare Workers (solo archivos estáticos, sin código de servidor)
+  "name": "raudy-web",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    // Cualquier ruta que no sea un archivo (por ejemplo /privacidad) carga la web
+    "not_found_handling": "single-page-application"
+  }
+}
