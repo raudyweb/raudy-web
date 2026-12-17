@@ -122,7 +122,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-24 flex flex-wrap justify-between gap-4 border-t border-[#2a2a2a] pt-6 text-[14px] text-[#8a8a8a]">
-            <span className="flex items-center gap-2"><Star className="h-3 w-3 text-white" />Raudy · Vilanova i la Geltrú (Barcelona)</span>
+            <span className="flex items-center gap-2"><Star className="h-3 w-3 text-white" />© 2026 Raudy · Vilanova i la Geltrú (Barcelona)</span>
             <Link to="/privacidad" className="hover:text-white">Política de privacidad</Link>
           </div>
         </div>
