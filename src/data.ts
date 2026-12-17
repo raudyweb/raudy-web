@@ -101,6 +101,6 @@ export const FACTS = [
   ["Un solo canal", "WhatsApp"],
   ["Precio cerrado", "antes de empezar"],
   ["Dominio a tu nombre", "siempre tuyo"],
-  ["Tus fotos", "nada de catálogo"],
+  ["Revisión en tu móvil", "antes de publicar"],
   ["Cambios", "cuando los necesites"],
 ];

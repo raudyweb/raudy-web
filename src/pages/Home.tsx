@@ -69,7 +69,7 @@ export default function Home() {
         {/* ---------- CÓMO TRABAJAMOS ---------- */}
         <section id="como" className="border-t border-line py-24 md:py-32">
           <div className="mx-auto max-w-wrap px-6">
-            <h2 className="h2" data-reveal>Cuatro pasos. Cero reuniones.</h2>
+            <h2 className="h2" data-reveal>Del primer mensaje a tu web publicada.</h2>
             <ol ref={steps} className="steps">
               {STEPS.map((s, i) => (
                 <li key={s.t} style={{ ["--i" as string]: i }}>
@@ -98,7 +98,7 @@ export default function Home() {
                 ))}
               </p>
               <p className="mt-8 max-w-[34em] text-soft" data-reveal>
-                Sin textos de relleno ni fotos de catálogo. Cada web lleva las fotos, los horarios y las palabras del negocio, y si algo cambia, lo cambiamos.
+                Cada web lleva las fotos, los horarios y las palabras del negocio, y si algo cambia, lo cambiamos.
               </p>
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function Home() {
           </h2>
           <div className="mt-10 flex flex-col justify-between gap-10 md:flex-row md:items-end">
             <p className="max-w-[28em] text-[20px] text-[#b5b5b5]" data-reveal>
-              Cuéntanos qué negocio tienes y si ya tienes web. Te respondemos nosotros, no un formulario.
+              Cuéntanos qué negocio tienes y si ya tienes web. Te contestamos Lluís o Ronny, en persona.
             </p>
             <div className="flex flex-col items-start gap-4 md:items-end" data-reveal style={{ ["--reveal-delay" as string]: "80ms" }}>
               <a className="btn btn-light" href={WHATSAPP}>WhatsApp · 640 77 68 63</a>
