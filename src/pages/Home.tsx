@@ -74,6 +74,14 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <dl className="included" data-reveal>
+              {t.prices.included.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
             <p className="mt-6 text-[15px] text-soft" data-reveal>{t.prices.fine}</p>
           </div>
         </section>

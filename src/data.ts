@@ -29,7 +29,7 @@ type Content = {
   facts: [string, string][];
   works: { title: string; lead: string; next: string; nextCta: string };
   cases: CaseText[];
-  prices: { title: string; fine: string; askWeb: string; plans: { name: string; amount: string; tax: string; desc: string; ask?: string; note?: string }[] };
+  prices: { title: string; fine: string; included: [string, string][]; askWeb: string; plans: { name: string; amount: string; tax: string; desc: string; ask?: string; note?: string }[] };
   steps: { title: string; items: { t: string; d: string }[] };
   faq: { title: string; items: { q: string; a: string }[] };
   about: { title: string; big: string; small: string };
@@ -124,6 +124,10 @@ export const CONTENT: Record<Lang, Content> = {
     prices: {
       title: "Sabes lo que pagas antes de empezar.",
       fine: "Reservas online, tienda o zona de clientes se presupuestan aparte.",
+      included: [
+        ["Incluido en el precio", "Diseño, montaje con tus fotos y textos, publicación y alojamiento de la web."],
+        ["Aparte, a tu nombre", "El dominio (tuweb.com): lo compras tú y lo pagas tú cada año. Te ayudamos a hacerlo y lo dejamos configurado."],
+      ],
       askWeb: "Pedir esta web",
       plans: [
         { name: "Web sencilla", amount: "390 €", tax: "desde · + IVA", desc: "Una página con 1 a 3 secciones: quién eres, qué ofreces, tu horario y cómo llegar.", ask: "Hola, me interesa la web sencilla (1 a 3 secciones) para mi negocio." },
@@ -143,7 +147,8 @@ export const CONTENT: Record<Lang, Content> = {
     faq: {
       title: "Lo que nos suelen preguntar.",
       items: [
-        { q: "¿El dominio es mío?", a: "Sí. Se registra a tu nombre y es tuyo siempre, también si un día dejas de trabajar con nosotros." },
+        { q: "¿El dominio es mío?", a: "Sí. Lo compras tú, a tu nombre y con tu tarjeta, y te ayudamos a hacerlo. Es tuyo siempre, también si un día dejas de trabajar con nosotros." },
+        { q: "¿Dónde está alojada la web? ¿Se paga aparte?", a: "La alojamos nosotros, sin coste aparte. Solo pagas la web, el dominio y, si lo quieres, el mantenimiento." },
         { q: "¿Qué incluye el mantenimiento de 29 € al mes?", a: "Cambios de horario, carta, precios y fotos cuando los necesites. Nos los pides por WhatsApp y cada mes te contamos qué hemos tocado. Es para las webs que hacemos nosotros, una vez publicadas." },
         { q: "¿Y si necesito reservas online, tienda o zona de clientes?", a: "Se presupuestan aparte, con el precio cerrado antes de empezar. Senda, por ejemplo, es una tienda online completa con carrito y pago." },
         { q: "¿Tenemos que quedar o hacer llamadas?", a: "No hace falta. Todo va por WhatsApp: nos cuentas tu negocio, te pasamos precio y revisas la web en tu móvil antes de publicarla." },
@@ -250,6 +255,10 @@ export const CONTENT: Record<Lang, Content> = {
     prices: {
       title: "Saps què pagues abans de començar.",
       fine: "Les reserves en línia, la botiga o la zona de clients es pressuposten a part.",
+      included: [
+        ["Inclòs en el preu", "Disseny, muntatge amb les teves fotos i textos, publicació i allotjament de la web."],
+        ["A part, a nom teu", "El domini (lateva.com): el compres tu i el pagues tu cada any. T'ajudem a fer-ho i el deixem configurat."],
+      ],
       askWeb: "Demana aquesta web",
       plans: [
         { name: "Web senzilla", amount: "390 €", tax: "des de · + IVA", desc: "Una pàgina amb d'1 a 3 seccions: qui ets, què ofereixes, el teu horari i com arribar-hi.", ask: "Hola, m'interessa la web senzilla (d'1 a 3 seccions) per al meu negoci." },
@@ -269,7 +278,8 @@ export const CONTENT: Record<Lang, Content> = {
     faq: {
       title: "El que ens solen preguntar.",
       items: [
-        { q: "El domini és meu?", a: "Sí. Es registra a nom teu i és teu sempre, també si un dia deixes de treballar amb nosaltres." },
+        { q: "El domini és meu?", a: "Sí. El compres tu, a nom teu i amb la teva targeta, i t'ajudem a fer-ho. És teu sempre, també si un dia deixes de treballar amb nosaltres." },
+        { q: "On s'allotja la web? Es paga a part?", a: "L'allotgem nosaltres, sense cost a part. Només pagues la web, el domini i, si el vols, el manteniment." },
         { q: "Què inclou el manteniment de 29 € al mes?", a: "Canvis d'horari, carta, preus i fotos quan els necessitis. Ens els demanes per WhatsApp i cada mes t'expliquem què hem tocat. És per a les webs que fem nosaltres, un cop publicades." },
         { q: "I si necessito reserves en línia, botiga o zona de clients?", a: "Es pressuposten a part, amb el preu tancat abans de començar. Senda, per exemple, és una botiga en línia completa amb cistella i pagament." },
         { q: "Hem de quedar o fer trucades?", a: "No cal. Tot va per WhatsApp: ens expliques el teu negoci, et passem preu i revises la web al mòbil abans de publicar-la." },
