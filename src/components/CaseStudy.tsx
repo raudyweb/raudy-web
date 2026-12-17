@@ -28,11 +28,6 @@ export default function CaseStudy({ c, flip }: { c: Case; flip: boolean }) {
           <a className="btn btn-sm btn-light" href={wa(c.ask)}>{t.ui.want}</a>
           <a className="go" href={c.url} target="_blank" rel="noopener">{c.linkText}</a>
         </div>
-        <p className="hint">
-          <Star className="h-2.5 w-2.5" />
-          <span className="mouse">{t.ui.hintMouse}</span>
-          <span className="touch">{t.ui.hintTouch}</span>
-        </p>
       </div>
       <div ref={shots} className="shots">
         <div className={`win ${playing ? "is-playing" : ""}`}>
@@ -54,6 +49,11 @@ export default function CaseStudy({ c, flip }: { c: Case; flip: boolean }) {
           />
         </div>
         <div className="phone"><img src={c.mobile} alt={t.ui.mobileAlt(c.name)} width={488} height={c.mobileH} loading="lazy" /></div>
+        <p className="hint">
+          <Star className="h-2.5 w-2.5" />
+          <span className="mouse">{t.ui.hintMouse}</span>
+          <span className="touch">{t.ui.hintTouch}</span>
+        </p>
       </div>
     </article>
   );

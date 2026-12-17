@@ -186,7 +186,7 @@
   background: linear-gradient(currentColor, currentColor) left bottom / 100% 2px no-repeat;
   transition: opacity 150ms var(--ease-out);
 }
-.hint { display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: 0.7; margin-top: 16px; }
+.hint { display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: 0.7; margin-top: 18px; max-width: 70%; }
 .hint .touch { display: none; }
 @media (hover: none) { .hint .mouse { display: none; } .hint .touch { display: inline; } }
 
