@@ -1,6 +1,5 @@
 import Star from "./Star";
 import { WHATSAPP } from "../data";
-import { useScrollProgress } from "../motion";
 
 const WORDS: { t: string; hl?: boolean }[] = [
   { t: "Webs" }, { t: "con" }, { t: "alma" }, { t: "de" }, { t: "barrio", hl: true },
@@ -8,7 +7,6 @@ const WORDS: { t: string; hl?: boolean }[] = [
 ];
 
 export default function Hero() {
-  const stage = useScrollProgress<HTMLDivElement>("leave");
   return (
     <section className="hero">
       <div className="mx-auto max-w-wrap px-6 pt-14 md:pt-20">
@@ -35,7 +33,7 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto max-w-wrap px-6">
-        <div ref={stage} className="stage" aria-label="Tres webs hechas por Raudy">
+        <div className="stage" aria-label="Tres webs hechas por Raudy">
           <div className="layer l1"><div className="in">
             <Win domain="sendaoficial.com" src="/img/senda-web.jpg" alt="Portada de la tienda online de Senda" w={1265} h={790} />
           </div></div>

@@ -2,9 +2,9 @@ import Intro from "../components/Intro";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Marquee from "../components/Marquee";
-import CaseStudy from "../components/CaseStudy";
+import Works from "../components/Works";
 import Star from "../components/Star";
-import { CASES, PRICES, STEPS, WHATSAPP, EMAIL } from "../data";
+import { PRICES, STEPS, WHATSAPP, EMAIL } from "../data";
 import { useReveal, useScrollProgress } from "../motion";
 import { Link } from "react-router-dom";
 
@@ -26,22 +26,22 @@ export default function Home() {
         <Marquee />
 
         {/* ---------- TRABAJOS ---------- */}
-        <section id="trabajos" className="py-24 md:py-32">
+        <section id="trabajos" className="works py-24 md:py-32">
           <div className="mx-auto max-w-wrap px-6">
-            <div className="mb-14 grid items-end gap-8 md:grid-cols-[1.3fr_1fr]">
+            <div className="mb-10 grid items-end gap-8 md:grid-cols-[1.3fr_1fr]">
               <div>
                 <h2 className="h2" data-reveal>Negocios de verdad, webs a su medida.</h2>
               </div>
-              <p className="max-w-[28em] text-soft" data-reveal style={{ ["--reveal-delay" as string]: "80ms" }}>
+              <p className="max-w-[28em] text-white/65" data-reveal style={{ ["--reveal-delay" as string]: "80ms" }}>
                 Cada web parte de cómo es el negocio por dentro: quién entra, qué busca y qué tiene que poder hacer desde el móvil en diez segundos.
               </p>
             </div>
-            {CASES.map((c, i) => (
-              <CaseStudy key={c.n} c={c} flip={i % 2 === 1} />
-            ))}
+          </div>
+          <Works />
+          <div className="mx-auto max-w-wrap px-6">
             <div className="next" data-reveal>
               <p>El próximo puede ser tu negocio.</p>
-              <a className="btn" href={WHATSAPP}>Escríbenos</a>
+              <a className="btn btn-light" href={WHATSAPP}>Escríbenos</a>
             </div>
           </div>
         </section>

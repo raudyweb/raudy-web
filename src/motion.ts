@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -67,4 +67,17 @@ export function useScrollProgress<T extends HTMLElement>(mode: "through" | "ente
     };
   }, [mode]);
   return ref;
+}
+
+/** true mientras se cumpla la media query (se actualiza al girar o redimensionar). */
+export function useMedia(query: string) {
+  const [ok, setOk] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const on = () => setOk(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, [query]);
+  return ok;
 }

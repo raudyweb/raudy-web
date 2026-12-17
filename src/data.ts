@@ -13,6 +13,8 @@ export type Case = {
   linkText: string;
   domain: string;
   full: string;
+  /** alto de la captura entera (ancho 640) */
+  fullH: number;
   mobile: string;
   mobileH: number;
   dur: string;
@@ -35,6 +37,7 @@ export const CASES: Case[] = [
     linkText: "Ver la web",
     domain: "restartbrunchcoffee.com",
     full: "/img/restart-full.jpg",
+    fullH: 4550,
     mobile: "/img/restart-movil.jpg",
     mobileH: 803,
     dur: "9s",
@@ -55,6 +58,7 @@ export const CASES: Case[] = [
     linkText: "Ver la tienda",
     domain: "sendaoficial.com",
     full: "/img/senda-full.jpg",
+    fullH: 1966,
     mobile: "/img/senda-movil.jpg",
     mobileH: 900,
     dur: "5s",
@@ -76,6 +80,7 @@ export const CASES: Case[] = [
     linkText: "Ver la propuesta",
     domain: "Ataraxia · Sant Boi",
     full: "/img/ataraxia-full.jpg",
+    fullH: 2936,
     mobile: "/img/ataraxia-movil.jpg",
     mobileH: 900,
     dur: "7s",
