@@ -92,7 +92,6 @@
   .btn:hover { color: var(--ink); }
   .btn:hover::before { transform: translateY(0); }
   .btn-light:hover { color: #fff; }
-  .price:hover .amount { transform: translateX(6px); }
   .go:hover { opacity: 0.7; }
   .win:hover .screen { background-position: 50% 100%; transition: background-position var(--dur, 7s) var(--ease-in-out); }
 }
@@ -252,7 +251,7 @@
 .price + .price { padding-left: 32px; border-left: 1px solid var(--line); }
 .amount {
   font-size: clamp(40px, 4.6vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 18px 0 4px;
-  font-variant-numeric: tabular-nums; transition: transform 300ms var(--ease-out);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ============ Pasos: la línea se dibuja con el scroll ============ */
