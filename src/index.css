@@ -19,6 +19,7 @@
   }
   h1, h2, h3 { text-wrap: balance; margin: 0; }
   p { text-wrap: pretty; margin: 0; }
+  section[id], footer[id] { scroll-margin-top: 24px; }
   ::selection { background: var(--ink); color: #fff; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 }
@@ -93,7 +94,8 @@
   .btn-light:hover { color: #fff; }
   .kicker:hover .kicker-star { transform: rotate(90deg); }
   .price:hover .amount { transform: translateX(6px); }
-  .go:hover { background-size: 100% 2px, 0% 2px; }
+  .go:hover { opacity: 0.7; }
+  .win:hover .screen { background-position: 50% 100%; transition: background-position var(--dur, 7s) var(--ease-in-out); }
 }
 
 /* ============ Hero ============ */
@@ -189,7 +191,7 @@
 .go {
   font-weight: 700; padding-bottom: 3px;
   background: linear-gradient(currentColor, currentColor) left bottom / 100% 2px no-repeat;
-  transition: background-size 300ms var(--ease-out);
+  transition: opacity 150ms var(--ease-out);
 }
 .hint { display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: 0.7; margin-top: 16px; }
 .hint .touch { display: none; }
@@ -208,7 +210,7 @@
   aspect-ratio: 1265 / 790; background-size: 100% auto; background-position: 50% 0; background-repeat: no-repeat;
   transition: background-position 700ms var(--ease-out); cursor: ns-resize; outline: none;
 }
-.win:hover .screen, .screen:focus { background-position: 50% 100%; transition: background-position var(--dur, 7s) var(--ease-in-out); }
+.win.is-playing .screen { background-position: 50% 100%; transition: background-position var(--dur, 7s) var(--ease-in-out); }
 
 .next { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 48px 0 0; }
 .next p { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -0.03em; }
@@ -291,7 +293,7 @@
   .hero-title .wi, .hero-star, .layer > .in, .hero-sub, .hero-cta { animation: fade-in 300ms ease both; }
   .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
   .marquee-row[aria-hidden] { display: none; }
-  .screen, .win:hover .screen, .screen:focus { transition: none; }
+  .screen, .win.is-playing .screen { transition: none; }
   .layer, .shots .win, .shots .phone, .bigstar { transform: none !important; }
 }
 @keyframes fade-in { from { opacity: 0; } }

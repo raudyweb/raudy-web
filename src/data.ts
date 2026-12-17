@@ -14,6 +14,7 @@ export type Case = {
   domain: string;
   full: string;
   mobile: string;
+  mobileH: number;
   dur: string;
   dark: boolean;
 };
@@ -35,6 +36,7 @@ export const CASES: Case[] = [
     domain: "restartbrunchcoffee.com",
     full: "/img/restart-full.jpg",
     mobile: "/img/restart-movil.jpg",
+    mobileH: 803,
     dur: "9s",
     dark: true,
   },
@@ -54,6 +56,7 @@ export const CASES: Case[] = [
     domain: "sendaoficial.com",
     full: "/img/senda-full.jpg",
     mobile: "/img/senda-movil.jpg",
+    mobileH: 900,
     dur: "5s",
     dark: false,
   },
@@ -74,6 +77,7 @@ export const CASES: Case[] = [
     domain: "Ataraxia · Sant Boi",
     full: "/img/ataraxia-full.jpg",
     mobile: "/img/ataraxia-movil.jpg",
+    mobileH: 900,
     dur: "7s",
     dark: true,
   },

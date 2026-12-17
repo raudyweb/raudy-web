@@ -12,9 +12,9 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="mx-auto max-w-wrap px-6 pt-14 md:pt-20">
-        <h1 className="hero-title text-[clamp(52px,10vw,132px)] font-extrabold leading-[1.02] tracking-[-0.055em]">
+        <h1 aria-label="Webs con alma de barrio, hechas en Vilanova." className="hero-title text-[clamp(52px,10vw,132px)] font-extrabold leading-[1.02] tracking-[-0.055em]">
           {WORDS.map((w, i) => (
-            <span key={i} className="w">
+            <span key={i} className="w" aria-hidden="true">
               <span className={`wi ${w.hl ? "hl" : ""}`} style={{ ["--i" as string]: i }}>
                 {w.t}
               </span>
