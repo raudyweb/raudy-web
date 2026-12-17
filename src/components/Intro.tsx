@@ -19,7 +19,7 @@ export default function Intro() {
     const t = setTimeout(() => {
       setGone(true);
       document.documentElement.classList.remove("intro-on");
-    }, 1500);
+    }, 900);
     return () => clearTimeout(t);
   }, [show]);
   if (gone) return null;

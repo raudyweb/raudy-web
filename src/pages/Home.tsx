@@ -114,7 +114,7 @@ export default function Home() {
           </h2>
           <div className="mt-10 flex flex-col justify-between gap-10 md:flex-row md:items-end">
             <p className="max-w-[28em] text-[20px] text-[#b5b5b5]" data-reveal>
-              Cuéntanos qué negocio tienes y si ya tienes web. Te contestamos Lluís o Ronny, en persona.
+              Cuéntanos qué negocio tienes y si ya tienes web. Te contestamos Lluís o Ronny.
             </p>
             <div className="flex flex-col items-start gap-4 md:items-end" data-reveal style={{ ["--reveal-delay" as string]: "80ms" }}>
               <a className="btn btn-light" href={WHATSAPP}>WhatsApp · 640 77 68 63</a>
