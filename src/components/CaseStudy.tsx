@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Star from "./Star";
-import type { Case } from "../data";
+import { wa, type Case } from "../data";
 import { useScrollProgress } from "../motion";
 
 export default function CaseStudy({ c, flip }: { c: Case; flip: boolean }) {
@@ -23,7 +23,10 @@ export default function CaseStudy({ c, flip }: { c: Case; flip: boolean }) {
             </li>
           ))}
         </ul>
-        <a className="go" href={c.url} target="_blank" rel="noopener">{c.linkText}</a>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a className="btn btn-sm btn-light" href={wa(c.ask)}>Quiero una así</a>
+          <a className="go" href={c.url} target="_blank" rel="noopener">{c.linkText}</a>
+        </div>
         <p className="hint">
           <Star className="h-2.5 w-2.5" />
           <span className="mouse">Pasa el ratón por la captura para recorrer la web</span>

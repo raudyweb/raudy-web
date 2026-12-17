@@ -2,6 +2,9 @@ export const WHATSAPP =
   "https://wa.me/34640776863?text=Hola%2C%20me%20interesa%20una%20web%20para%20mi%20negocio";
 export const EMAIL = "raudy.web@gmail.com";
 
+/** Enlace a WhatsApp con el mensaje ya escrito, para que el cliente solo pulse Enviar. */
+export const wa = (text: string) => `https://wa.me/34640776863?text=${encodeURIComponent(text)}`;
+
 export type Case = {
   n: string;
   kind: string;
@@ -11,6 +14,8 @@ export type Case = {
   points: string[];
   url: string;
   linkText: string;
+  /** mensaje de WhatsApp ya escrito para "Quiero una así" */
+  ask: string;
   domain: string;
   full: string;
   /** alto de la captura entera (ancho 640) */
@@ -35,6 +40,7 @@ export const CASES: Case[] = [
     ],
     url: "https://www.restartbrunchcoffee.com",
     linkText: "Ver la web",
+    ask: "Hola, he visto la web de Restart y me gustaría una así para mi negocio.",
     domain: "restartbrunchcoffee.com",
     full: "/img/restart-full.webp",
     fullH: 4550,
@@ -56,6 +62,7 @@ export const CASES: Case[] = [
     ],
     url: "https://sendaoficial.com",
     linkText: "Ver la tienda",
+    ask: "Hola, he visto la tienda de Senda y me gustaría una tienda online para mi negocio.",
     domain: "sendaoficial.com",
     full: "/img/senda-full.webp",
     fullH: 1966,
@@ -78,6 +85,7 @@ export const CASES: Case[] = [
     ],
     url: "https://diseno-referencia.ataraxia-4be.pages.dev",
     linkText: "Ver la propuesta",
+    ask: "Hola, he visto la web de Ataraxia y me gustaría una así para mi negocio.",
     domain: "Ataraxia · Sant Boi",
     full: "/img/ataraxia-full.webp",
     fullH: 2936,
@@ -89,9 +97,9 @@ export const CASES: Case[] = [
 ];
 
 export const PRICES = [
-  { name: "Web sencilla", amount: "390 €", tax: "desde · + IVA", desc: "Una página con 1 a 3 secciones: quiénes sois, qué ofrecéis, horario y cómo llegar." },
-  { name: "Web completa", amount: "690–890 €", tax: "+ IVA", desc: "De 4 a 5 páginas: carta o servicios, galería, sobre vosotros y contacto." },
-  { name: "Mantenimiento", amount: "29 €", tax: "al mes · + IVA", desc: "Cambios de horario, carta, precios y fotos cuando los necesites." },
+  { name: "Web sencilla", ask: "Hola, me interesa la web sencilla (1 a 3 secciones) para mi negocio.", amount: "390 €", tax: "desde · + IVA", desc: "Una página con 1 a 3 secciones: quiénes sois, qué ofrecéis, horario y cómo llegar." },
+  { name: "Web completa", ask: "Hola, me interesa la web completa (4 a 5 páginas) para mi negocio.", amount: "690–890 €", tax: "+ IVA", desc: "De 4 a 5 páginas: carta o servicios, galería, sobre vosotros y contacto." },
+  { name: "Mantenimiento", ask: "Hola, ya tengo web y me interesa el mantenimiento mensual.", amount: "29 €", tax: "al mes · + IVA", desc: "Cambios de horario, carta, precios y fotos cuando los necesites." },
 ];
 
 export const STEPS = [

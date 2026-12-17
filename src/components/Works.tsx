@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Star from "./Star";
 import CaseStudy from "./CaseStudy";
-import { CASES } from "../data";
+import { CASES, wa } from "../data";
 import { useMedia } from "../motion";
 
 /**
@@ -99,9 +99,12 @@ function PinnedWorks() {
                       </li>
                     ))}
                   </ul>
-                  <a className="go" href={w.url} target="_blank" rel="noopener" tabIndex={i === active ? 0 : -1}>
-                    {w.linkText}
-                  </a>
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <a className="btn btn-sm btn-light" href={wa(w.ask)} tabIndex={i === active ? 0 : -1}>Quiero una así</a>
+                    <a className="go" href={w.url} target="_blank" rel="noopener" tabIndex={i === active ? 0 : -1}>
+                      {w.linkText}
+                    </a>
+                  </div>
                 </article>
               ))}
             </div>

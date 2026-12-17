@@ -4,7 +4,7 @@ import Hero from "../components/Hero";
 import Marquee from "../components/Marquee";
 import Works from "../components/Works";
 import Star from "../components/Star";
-import { PRICES, STEPS, WHATSAPP, EMAIL } from "../data";
+import { PRICES, STEPS, WHATSAPP, EMAIL, wa } from "../data";
 import { useReveal, useScrollProgress } from "../motion";
 import { Link } from "react-router-dom";
 
@@ -57,7 +57,8 @@ export default function Home() {
                   <h3 className="text-[24px] font-bold tracking-[-0.02em]">{p.name}</h3>
                   <p className="amount">{p.amount}</p>
                   <p className="mb-4 text-[15px] text-soft">{p.tax}</p>
-                  <p className="text-[17px] text-soft">{p.desc}</p>
+                  <p className="grow text-[17px] text-soft">{p.desc}</p>
+                  <a className="btn btn-sm mt-6 self-start" href={wa(p.ask)}>{p.name === "Mantenimiento" ? "Pedir mantenimiento" : "Pedir esta web"}</a>
                 </div>
               ))}
             </div>
