@@ -14,9 +14,10 @@ npm run dev
 - `wrangler.jsonc` hace que /privacidad funcione también al recargar la página.
 
 ## Dónde está cada cosa
-- `src/data.ts`: todos los textos de trabajos, precios y pasos. Para añadir un cliente nuevo, se añade un bloque en `CASES`.
+- `src/data.ts`: todos los textos en castellano (`es`) y catalán (`ca`). Para añadir un cliente nuevo: sus capturas y enlace en `SHOTS`, y sus textos en `cases` de cada idioma.
+- Idiomas: castellano en `/`, catalán en `/ca` (privacidad en `/privacidad` y `/ca/privacitat`).
 - `src/components/`: cabecera, portada, cinta de datos, casos y telón de la estrella.
-- `src/pages/Privacidad.tsx`: falta poner apellidos y fecha (marcados en amarillo).
+- `src/pages/Privacidad.tsx`: falta poner apellidos y fecha (marcados en amarillo), en los dos idiomas.
 - `src/index.css`: estilos y todas las animaciones.
 - `src/motion.ts`: aparición al hacer scroll y efectos que siguen al scroll.
 - `public/img/`: capturas de las webs de clientes.
