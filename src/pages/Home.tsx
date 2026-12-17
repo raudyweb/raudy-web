@@ -8,23 +8,6 @@ import { CASES, PRICES, STEPS, WHATSAPP, EMAIL } from "../data";
 import { useReveal, useScrollProgress } from "../motion";
 import { Link } from "react-router-dom";
 
-function Kicker({ children }: { children: string }) {
-  return (
-    <p className="kicker" data-reveal>
-      <Star className="kicker-star h-3 w-3" />
-      {children}
-    </p>
-  );
-}
-
-function Divider() {
-  return (
-    <div className="divider mx-auto max-w-wrap px-6" data-reveal>
-      <Star className="h-3.5 w-3.5" />
-    </div>
-  );
-}
-
 const ABOUT =
   "Dos socios de Vilanova que hacen webs para negocios como los de nuestra calle.".split(" ");
 
@@ -47,7 +30,6 @@ export default function Home() {
           <div className="mx-auto max-w-wrap px-6">
             <div className="mb-14 grid items-end gap-8 md:grid-cols-[1.3fr_1fr]">
               <div>
-                <Kicker>Trabajos</Kicker>
                 <h2 className="h2" data-reveal>Negocios de verdad, webs a su medida.</h2>
               </div>
               <p className="max-w-[28em] text-soft" data-reveal style={{ ["--reveal-delay" as string]: "80ms" }}>
@@ -64,12 +46,10 @@ export default function Home() {
           </div>
         </section>
 
-        <Divider />
 
         {/* ---------- PRECIOS ---------- */}
-        <section id="precios" className="pb-24 pt-14 md:pb-32">
+        <section id="precios" className="border-t border-line py-24 md:py-32">
           <div className="mx-auto max-w-wrap px-6">
-            <Kicker>Precios</Kicker>
             <h2 className="h2" data-reveal>Sabes lo que pagas antes de empezar.</h2>
             <div className="prices">
               {PRICES.map((p, i) => (
@@ -85,12 +65,10 @@ export default function Home() {
           </div>
         </section>
 
-        <Divider />
 
         {/* ---------- CÓMO TRABAJAMOS ---------- */}
-        <section id="como" className="pb-24 pt-14 md:pb-32">
+        <section id="como" className="border-t border-line py-24 md:py-32">
           <div className="mx-auto max-w-wrap px-6">
-            <Kicker>Cómo trabajamos</Kicker>
             <h2 className="h2" data-reveal>Cuatro pasos. Cero reuniones.</h2>
             <ol ref={steps} className="steps">
               {STEPS.map((s, i) => (
@@ -106,13 +84,11 @@ export default function Home() {
           </div>
         </section>
 
-        <Divider />
 
         {/* ---------- QUIÉNES ---------- */}
-        <section className="pb-28 pt-14 md:pb-36">
+        <section className="border-t border-line py-24 md:py-32">
           <div className="mx-auto grid max-w-wrap gap-10 px-6 md:grid-cols-[1fr_1.4fr]">
             <div>
-              <Kicker>Quiénes somos</Kicker>
               <h2 className="h2" data-reveal>Lluís y Ronny.</h2>
             </div>
             <div>

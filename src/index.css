@@ -92,7 +92,6 @@
   .btn:hover { color: var(--ink); }
   .btn:hover::before { transform: translateY(0); }
   .btn-light:hover { color: #fff; }
-  .kicker:hover .kicker-star { transform: rotate(90deg); }
   .price:hover .amount { transform: translateX(6px); }
   .go:hover { opacity: 0.7; }
   .win:hover .screen { background-position: 50% 100%; transition: background-position var(--dur, 7s) var(--ease-in-out); }
@@ -160,11 +159,7 @@
 @media (hover: hover) and (pointer: fine) { .marquee:hover .marquee-track { animation-play-state: paused; } }
 
 /* ============ Títulos de sección ============ */
-.kicker { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; }
-.kicker-star { transition: transform 400ms var(--ease-out); }
 .h2 { font-size: clamp(38px, 6vw, 76px); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; max-width: 14ch; }
-.divider { display: flex; align-items: center; gap: 18px; }
-.divider::before, .divider::after { content: ""; height: 1px; background: var(--line); flex: 1; }
 
 /* ============ Casos ============ */
 .case {
@@ -174,15 +169,10 @@
 .case-dark { background: var(--ink); color: #fff; }
 .case-light { border: 1.5px solid var(--ink); }
 .case.flip .case-text { order: 2; }
-.case-num {
-  position: absolute; right: 24px; top: -0.18em; font-size: clamp(140px, 20vw, 280px); font-weight: 800; line-height: 1;
-  letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px currentColor; opacity: 0.14; pointer-events: none;
-}
-.case.flip .case-num { right: auto; left: 24px; }
 .case-text { position: relative; }
-.meta { display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; margin-bottom: 18px; }
+.meta { font-size: 17px; opacity: 0.75; margin-bottom: 10px; }
 .badge {
-  display: inline-block; vertical-align: middle; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+  display: inline-block; vertical-align: middle; font-size: 15px; letter-spacing: 0;
   font-weight: 600; border: 1.5px solid currentColor; border-radius: 999px; padding: 4px 12px; margin-left: 6px;
 }
 .points { list-style: none; padding: 0; margin: 0 0 30px; }

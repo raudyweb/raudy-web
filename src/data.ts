@@ -64,7 +64,7 @@ export const CASES: Case[] = [
     n: "03",
     kind: "Centro de terapias · Sant Boi de Llobregat",
     name: "Ataraxia",
-    badge: "Propuesta",
+    badge: "En proceso",
     what: "Masajes, reiki, flores de Bach y sonoterapia, solo con cita previa.",
     points: [
       "En el móvil, WhatsApp, Llamar y Cómo llegar siempre a mano.",

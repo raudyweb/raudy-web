@@ -9,9 +9,8 @@ export default function CaseStudy({ c, flip }: { c: Case; flip: boolean }) {
   const [playing, setPlaying] = useState(false);
   return (
     <article className={`case ${c.dark ? "case-dark" : "case-light"} ${flip ? "flip" : ""}`}>
-      <span className="case-num" aria-hidden="true">{c.n}</span>
       <div className="case-text" data-reveal>
-        <p className="meta"><Star className="h-3 w-3" />{c.n} · {c.kind}</p>
+        <p className="meta">{c.kind}</p>
         <h3 className="text-[clamp(36px,4.4vw,58px)] font-extrabold leading-[1] tracking-[-0.04em]">
           {c.name} {c.badge ? <span className="badge">{c.badge}</span> : null}
         </h3>
