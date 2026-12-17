@@ -20,8 +20,8 @@ type Content = {
   meta: { title: string; description: string };
   ui: {
     skip: string; nav: { works: string; prices: string; how: string }; langLabel: string;
-    want: string; hintMouse: string; hintTouch: string; worksHint: string; worksNav: string;
-    shotAlt: (name: string) => string; mobileAlt: (name: string) => string; tapLabel: (name: string) => string;
+    want: string; hintMouse: string; hintTouch: string;
+    mobileAlt: (name: string) => string; tapLabel: (name: string) => string;
     mobileBar: string; privacy: string; home: string;
   };
   waDefault: string;
@@ -49,9 +49,6 @@ export const CONTENT: Record<Lang, Content> = {
       want: "Quiero una así",
       hintMouse: "Pasa el ratón por la captura para recorrer la web",
       hintTouch: "Toca la captura para recorrer la web",
-      worksHint: "Sigue bajando: cada web se recorre entera",
-      worksNav: "Trabajos",
-      shotAlt: (n) => `Web de ${n} entera, recorrida al hacer scroll`,
       mobileAlt: (n) => `Web de ${n} en el móvil`,
       tapLabel: (n) => `Recorrer la web de ${n}`,
       mobileBar: "Escríbenos por WhatsApp",
@@ -180,9 +177,6 @@ export const CONTENT: Record<Lang, Content> = {
       want: "En vull una així",
       hintMouse: "Passa el ratolí per la captura per recórrer la web",
       hintTouch: "Toca la captura per recórrer la web",
-      worksHint: "Continua baixant: cada web es recorre sencera",
-      worksNav: "Treballs",
-      shotAlt: (n) => `Web de ${n} sencera, recorreguda en fer scroll`,
       mobileAlt: (n) => `Web de ${n} al mòbil`,
       tapLabel: (n) => `Recórrer la web de ${n}`,
       mobileBar: "Escriu-nos per WhatsApp",
