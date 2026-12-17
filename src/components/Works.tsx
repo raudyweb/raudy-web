@@ -11,8 +11,19 @@ import { useMedia } from "../motion";
  */
 export default function Works() {
   const { cases } = useContent();
-  const pinned = useMedia("(min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
-  if (!pinned) {
+  const pinned = useMedia("(min-width: 960px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)");
+  // Si en esta pantalla el bloque fijo no cabe entero, se muestran las tarjetas.
+  const [tooTall, setTooTall] = useState(false);
+  useEffect(() => {
+    let t = 0;
+    const onResize = () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => setTooTall(false), 250);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  if (!pinned || tooTall) {
     return (
       <div className="mx-auto max-w-wrap px-6">
         {cases.map((c, i) => (
@@ -21,18 +32,25 @@ export default function Works() {
       </div>
     );
   }
-  return <PinnedWorks />;
+  return <PinnedWorks onTooTall={() => setTooTall(true)} />;
 }
 
 const FRAME = 790 / 1265; // alto / ancho de la ventana
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
-function PinnedWorks() {
+function PinnedWorks({ onTooTall }: { onTooTall: () => void }) {
   const track = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
   const pages = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState(0);
   const { t, cases: CASES } = useContent();
   const n = CASES.length;
+
+  // Comprueba que todo el bloque (textos, ventana y botones) cabe en la pantalla
+  useEffect(() => {
+    const g = grid.current;
+    if (g && g.offsetHeight > window.innerHeight - 40) onTooTall();
+  }, [onTooTall]);
 
   useEffect(() => {
     const el = track.current;
@@ -74,9 +92,9 @@ function PinnedWorks() {
 
   const c = CASES[active];
   return (
-    <div ref={track} className="works-track" style={{ height: `${n * 120 + 100}vh` }}>
+    <div ref={track} className="works-track" style={{ height: `${n * 80 + 100}vh` }}>
       <div className="works-sticky">
-        <div className="works-grid mx-auto max-w-wrap px-6">
+        <div ref={grid} className="works-grid mx-auto max-w-wrap px-6">
           <div className="works-side">
             <nav className="works-names" aria-label={t.ui.worksNav}>
               {CASES.map((w, i) => (

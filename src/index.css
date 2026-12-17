@@ -248,11 +248,21 @@
 .works-progress span { position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(var(--p)); }
 .works-hint { position: absolute; left: 0; bottom: -34px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255, 255, 255, 0.6); }
 @media (hover: hover) and (pointer: fine) { .works-names button:hover { color: #fff; } }
+/* Portátiles con poca altura: todo más compacto para que el bloque fijo quepa */
+@media (max-height: 860px) {
+  .works-names { margin-bottom: 20px; }
+  .works-text h3 { font-size: clamp(30px, 3vw, 42px); }
+  .works-text .points li { padding: 7px 0; font-size: 15px; }
+  .works-text .points { margin-bottom: 20px; }
+  .works-text > p { font-size: 16px; }
+  .works-hint { display: none; }
+}
 
 /* ============ Precios ============ */
 .prices { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); margin-top: 56px; }
 .price { padding: 32px 32px 24px 0; display: flex; flex-direction: column; }
 .price + .price { padding-left: 32px; border-left: 1px solid var(--line); }
+.price-note { font-size: 15px; color: var(--ink); border-left: 2px solid var(--ink); padding: 2px 0 2px 12px; }
 .amount {
   font-size: clamp(40px, 4.6vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 18px 0 4px;
   font-variant-numeric: tabular-nums;
