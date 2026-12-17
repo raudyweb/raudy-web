@@ -17,7 +17,7 @@ npm run dev
 - `src/data.ts`: todos los textos en castellano (`es`) y catalán (`ca`). Para añadir un cliente nuevo: sus capturas y enlace en `SHOTS`, y sus textos en `cases` de cada idioma.
 - Idiomas: castellano en `/`, catalán en `/ca` (privacidad en `/privacidad` y `/ca/privacitat`).
 - `src/components/`: cabecera, portada, cinta de datos, casos y telón de la estrella.
-- `src/pages/Privacidad.tsx`: falta poner apellidos y fecha (marcados en amarillo), en los dos idiomas.
+- `src/pages/Privacidad.tsx`: política de privacidad en los dos idiomas. Si cambia, actualizar la fecha.
 - `src/index.css`: estilos y todas las animaciones.
 - `src/motion.ts`: aparición al hacer scroll y efectos que siguen al scroll.
 - `public/img/`: capturas de las webs de clientes.

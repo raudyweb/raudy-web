@@ -4,7 +4,6 @@ import Star from "../components/Star";
 import { EMAIL } from "../data";
 import { home, useLang } from "../i18n";
 
-// PENDIENTE antes de publicar: rellenar apellidos y fecha (marcados con <mark>), en los dos idiomas.
 const Mail = () => <a href={`mailto:${EMAIL}`}>{EMAIL}</a>;
 const Wa = () => <a href="https://wa.me/34640776863">+34 640 77 68 63</a>;
 
@@ -30,11 +29,11 @@ function Es() {
   return (
     <>
       <h1>Política de privacidad</h1>
-      <p className="text-soft">Última actualización: <mark>[fecha, por ejemplo 8 de enero de 2027]</mark></p>
+      <p className="text-soft">Última actualización: 17 de diciembre de 2026</p>
       <p>Aquí te explicamos qué hacemos con los datos que nos dejas cuando nos pides información sobre una web, por ejemplo a través de un formulario en Facebook o Instagram.</p>
       <h2>Quién es el responsable</h2>
       <p>
-        Lluís <mark>[apellidos]</mark> y Ronny <mark>[apellidos]</mark>, que trabajan bajo el nombre Raudy, en Vilanova i la Geltrú (Barcelona).
+        Lluís Arto i Parrado y Ronny Chauca Pilataxi, que trabajan bajo el nombre Raudy, en Vilanova i la Geltrú (Barcelona).
         <br />
         Contacto: <Mail /> · WhatsApp <Wa />
       </p>
@@ -67,11 +66,11 @@ function Ca() {
   return (
     <>
       <h1>Política de privacitat</h1>
-      <p className="text-soft">Darrera actualització: <mark>[data, per exemple 8 de gener de 2027]</mark></p>
+      <p className="text-soft">Darrera actualització: 17 de desembre de 2026</p>
       <p>Aquí t'expliquem què fem amb les dades que ens deixes quan ens demanes informació sobre una web, per exemple a través d'un formulari a Facebook o Instagram.</p>
       <h2>Qui n'és el responsable</h2>
       <p>
-        Lluís <mark>[cognoms]</mark> i Ronny <mark>[cognoms]</mark>, que treballen amb el nom Raudy, a Vilanova i la Geltrú (Barcelona).
+        Lluís Arto i Parrado i Ronny Chauca Pilataxi, que treballen amb el nom Raudy, a Vilanova i la Geltrú (Barcelona).
         <br />
         Contacte: <Mail /> · WhatsApp <Wa />
       </p>
