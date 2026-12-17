@@ -29,7 +29,7 @@ type Content = {
   facts: [string, string][];
   works: { title: string; lead: string; next: string; nextCta: string };
   cases: CaseText[];
-  prices: { title: string; fine: string; askWeb: string; askCare: string; plans: { name: string; amount: string; tax: string; desc: string; ask: string; care?: boolean }[] };
+  prices: { title: string; fine: string; askWeb: string; plans: { name: string; amount: string; tax: string; desc: string; ask?: string; note?: string }[] };
   steps: { title: string; items: { t: string; d: string }[] };
   faq: { title: string; items: { q: string; a: string }[] };
   about: { title: string; big: string; small: string };
@@ -78,7 +78,7 @@ export const CONTENT: Record<Lang, Content> = {
     ],
     works: {
       title: "Negocios de verdad, webs a su medida.",
-      lead: "Cada web parte de cómo es el negocio por dentro: quién entra, qué busca y qué tiene que poder hacer desde el móvil en diez segundos.",
+      lead: "Cada web parte de cómo es el negocio por dentro: quién entra, qué busca y qué tiene que poder hacer desde el móvil.",
       next: "El próximo puede ser tu negocio.",
       nextCta: "Escríbenos",
     },
@@ -100,7 +100,7 @@ export const CONTENT: Record<Lang, Content> = {
         what: "Velas de miel, inciensos y porta inciensos, con envío a toda la península.",
         points: [
           "Tienda completa: catálogo, carrito y pago seguro.",
-          "Kit de Navidad destacado en portada, con sus pasos de uso.",
+          "Portada con las novedades y los más vendidos, con su precio.",
           "Colecciones por tipo de producto y precio «desde».",
           "Reseñas por producto y boletín para su comunidad.",
         ],
@@ -125,11 +125,10 @@ export const CONTENT: Record<Lang, Content> = {
       title: "Sabes lo que pagas antes de empezar.",
       fine: "Reservas online, tienda o zona de clientes se presupuestan aparte.",
       askWeb: "Pedir esta web",
-      askCare: "Pedir mantenimiento",
       plans: [
-        { name: "Web sencilla", amount: "390 €", tax: "desde · + IVA", desc: "Una página con 1 a 3 secciones: quiénes sois, qué ofrecéis, horario y cómo llegar.", ask: "Hola, me interesa la web sencilla (1 a 3 secciones) para mi negocio." },
-        { name: "Web completa", amount: "690–890 €", tax: "+ IVA", desc: "De 4 a 5 páginas: carta o servicios, galería, sobre vosotros y contacto.", ask: "Hola, me interesa la web completa (4 a 5 páginas) para mi negocio." },
-        { name: "Mantenimiento", amount: "29 €", tax: "al mes · + IVA", desc: "Cambios de horario, carta, precios y fotos cuando los necesites.", ask: "Hola, ya tengo web y me interesa el mantenimiento mensual.", care: true },
+        { name: "Web sencilla", amount: "390 €", tax: "desde · + IVA", desc: "Una página con 1 a 3 secciones: quién eres, qué ofreces, tu horario y cómo llegar.", ask: "Hola, me interesa la web sencilla (1 a 3 secciones) para mi negocio." },
+        { name: "Web completa", amount: "690–890 €", tax: "+ IVA", desc: "De 4 a 5 páginas: carta o servicios, galería, tu historia y contacto.", ask: "Hola, me interesa la web completa (4 a 5 páginas) para mi negocio." },
+        { name: "Mantenimiento", amount: "29 €", tax: "al mes · + IVA", desc: "Cambios de horario, carta, precios y fotos cuando los necesites.", note: "Para las webs que hacemos nosotros, una vez publicadas." },
       ],
     },
     steps: {
@@ -138,14 +137,14 @@ export const CONTENT: Record<Lang, Content> = {
         { t: "Nos cuentas tu negocio", d: "Por WhatsApp: qué vendes, a quién y qué quieres que hagan al entrar." },
         { t: "Te pasamos precio", d: "Cerrado, con lo que incluye, antes de tocar nada." },
         { t: "Hacemos la web", d: "Con tus fotos y tus textos. La revisas en el móvil antes de publicarla." },
-        { t: "La mantenemos", d: "Nos escribes un cambio y lo hacemos. Cada mes te contamos qué hemos tocado." },
+        { t: "Si quieres, la mantenemos", d: "Por 29 € al mes: nos escribes un cambio y lo hacemos. Cada mes te contamos qué hemos tocado." },
       ],
     },
     faq: {
       title: "Lo que nos suelen preguntar.",
       items: [
         { q: "¿El dominio es mío?", a: "Sí. Se registra a tu nombre y es tuyo siempre, también si un día dejas de trabajar con nosotros." },
-        { q: "¿Qué incluye el mantenimiento de 29 € al mes?", a: "Cambios de horario, carta, precios y fotos cuando los necesites. Nos los pides por WhatsApp y cada mes te contamos qué hemos tocado." },
+        { q: "¿Qué incluye el mantenimiento de 29 € al mes?", a: "Cambios de horario, carta, precios y fotos cuando los necesites. Nos los pides por WhatsApp y cada mes te contamos qué hemos tocado. Es para las webs que hacemos nosotros, una vez publicadas." },
         { q: "¿Y si necesito reservas online, tienda o zona de clientes?", a: "Se presupuestan aparte, con el precio cerrado antes de empezar. Senda, por ejemplo, es una tienda online completa con carrito y pago." },
         { q: "¿Tenemos que quedar o hacer llamadas?", a: "No hace falta. Todo va por WhatsApp: nos cuentas tu negocio, te pasamos precio y revisas la web en tu móvil antes de publicarla." },
         { q: "¿Qué necesitáis de mí?", a: "Tus fotos y lo que quieras contar: horario, carta o servicios, y cómo llegar. Con eso preparamos la web con tus palabras." },
@@ -160,7 +159,7 @@ export const CONTENT: Record<Lang, Content> = {
       solid: "¿Habla",
       outline: "mos?",
       text: "Cuéntanos qué negocio tienes y si ya tienes web. Te contestamos Lluís o Ronny.",
-      sign: "© 2026 Raudy · Vilanova i la Geltrú (Barcelona)",
+      sign: `© ${new Date().getFullYear()} Raudy · Vilanova i la Geltrú (Barcelona)`,
     },
   },
 
@@ -205,7 +204,7 @@ export const CONTENT: Record<Lang, Content> = {
     ],
     works: {
       title: "Negocis de debò, webs a la seva mida.",
-      lead: "Cada web parteix de com és el negoci per dins: qui hi entra, què busca i què ha de poder fer des del mòbil en deu segons.",
+      lead: "Cada web parteix de com és el negoci per dins: qui hi entra, què busca i què ha de poder fer des del mòbil.",
       next: "El pròxim pot ser el teu negoci.",
       nextCta: "Escriu-nos",
     },
@@ -227,7 +226,7 @@ export const CONTENT: Record<Lang, Content> = {
         what: "Espelmes de mel, encens i porta-encens, amb enviament a tota la península.",
         points: [
           "Botiga completa: catàleg, cistella i pagament segur.",
-          "Kit de Nadal destacat a la portada, amb els passos per fer-lo servir.",
+          "Portada amb les novetats i els més venuts, amb el seu preu.",
           "Col·leccions per tipus de producte i preu «des de».",
           "Ressenyes per producte i butlletí per a la seva comunitat.",
         ],
@@ -252,11 +251,10 @@ export const CONTENT: Record<Lang, Content> = {
       title: "Saps què pagues abans de començar.",
       fine: "Les reserves en línia, la botiga o la zona de clients es pressuposten a part.",
       askWeb: "Demana aquesta web",
-      askCare: "Demana el manteniment",
       plans: [
-        { name: "Web senzilla", amount: "390 €", tax: "des de · + IVA", desc: "Una pàgina amb d'1 a 3 seccions: qui sou, què oferiu, horari i com arribar-hi.", ask: "Hola, m'interessa la web senzilla (d'1 a 3 seccions) per al meu negoci." },
-        { name: "Web completa", amount: "690–890 €", tax: "+ IVA", desc: "De 4 a 5 pàgines: carta o serveis, galeria, qui sou i contacte.", ask: "Hola, m'interessa la web completa (de 4 a 5 pàgines) per al meu negoci." },
-        { name: "Manteniment", amount: "29 €", tax: "al mes · + IVA", desc: "Canvis d'horari, carta, preus i fotos quan els necessitis.", ask: "Hola, ja tinc web i m'interessa el manteniment mensual.", care: true },
+        { name: "Web senzilla", amount: "390 €", tax: "des de · + IVA", desc: "Una pàgina amb d'1 a 3 seccions: qui ets, què ofereixes, el teu horari i com arribar-hi.", ask: "Hola, m'interessa la web senzilla (d'1 a 3 seccions) per al meu negoci." },
+        { name: "Web completa", amount: "690–890 €", tax: "+ IVA", desc: "De 4 a 5 pàgines: carta o serveis, galeria, la teva història i contacte.", ask: "Hola, m'interessa la web completa (de 4 a 5 pàgines) per al meu negoci." },
+        { name: "Manteniment", amount: "29 €", tax: "al mes · + IVA", desc: "Canvis d'horari, carta, preus i fotos quan els necessitis.", note: "Per a les webs que fem nosaltres, un cop publicades." },
       ],
     },
     steps: {
@@ -265,14 +263,14 @@ export const CONTENT: Record<Lang, Content> = {
         { t: "Ens expliques el teu negoci", d: "Per WhatsApp: què vens, a qui i què vols que facin quan hi entrin." },
         { t: "Et passem preu", d: "Tancat, amb tot el que inclou, abans de tocar res." },
         { t: "Fem la web", d: "Amb les teves fotos i els teus textos. La revises al mòbil abans de publicar-la." },
-        { t: "La mantenim", d: "Ens escrius un canvi i el fem. Cada mes t'expliquem què hem tocat." },
+        { t: "Si vols, la mantenim", d: "Per 29 € al mes: ens escrius un canvi i el fem. Cada mes t'expliquem què hem tocat." },
       ],
     },
     faq: {
       title: "El que ens solen preguntar.",
       items: [
         { q: "El domini és meu?", a: "Sí. Es registra a nom teu i és teu sempre, també si un dia deixes de treballar amb nosaltres." },
-        { q: "Què inclou el manteniment de 29 € al mes?", a: "Canvis d'horari, carta, preus i fotos quan els necessitis. Ens els demanes per WhatsApp i cada mes t'expliquem què hem tocat." },
+        { q: "Què inclou el manteniment de 29 € al mes?", a: "Canvis d'horari, carta, preus i fotos quan els necessitis. Ens els demanes per WhatsApp i cada mes t'expliquem què hem tocat. És per a les webs que fem nosaltres, un cop publicades." },
         { q: "I si necessito reserves en línia, botiga o zona de clients?", a: "Es pressuposten a part, amb el preu tancat abans de començar. Senda, per exemple, és una botiga en línia completa amb cistella i pagament." },
         { q: "Hem de quedar o fer trucades?", a: "No cal. Tot va per WhatsApp: ens expliques el teu negoci, et passem preu i revises la web al mòbil abans de publicar-la." },
         { q: "Què necessiteu de mi?", a: "Les teves fotos i el que vulguis explicar: horari, carta o serveis, i com arribar-hi. Amb això preparem la web amb les teves paraules." },
@@ -287,7 +285,7 @@ export const CONTENT: Record<Lang, Content> = {
       solid: "Par",
       outline: "lem?",
       text: "Explica'ns quin negoci tens i si ja tens web. Et contestem en Lluís o en Ronny.",
-      sign: "© 2026 Raudy · Vilanova i la Geltrú (Barcelona)",
+      sign: `© ${new Date().getFullYear()} Raudy · Vilanova i la Geltrú (Barcelona)`,
     },
   },
 };

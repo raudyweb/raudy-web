@@ -66,7 +66,11 @@ export default function Home() {
                   <p className="amount">{p.amount}</p>
                   <p className="mb-4 text-[15px] text-soft">{p.tax}</p>
                   <p className="grow text-[17px] text-soft">{p.desc}</p>
-                  <a className="btn btn-sm mt-6 self-start" href={wa(p.ask)}>{p.care ? t.prices.askCare : t.prices.askWeb}</a>
+                  {p.ask ? (
+                    <a className="btn btn-sm mt-6 self-start" href={wa(p.ask)}>{t.prices.askWeb}</a>
+                  ) : (
+                    <p className="price-note mt-6">{p.note}</p>
+                  )}
                 </div>
               ))}
             </div>
