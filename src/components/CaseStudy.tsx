@@ -1,0 +1,46 @@
+import Star from "./Star";
+import type { Case } from "../data";
+import { useScrollProgress } from "../motion";
+
+export default function CaseStudy({ c, flip }: { c: Case; flip: boolean }) {
+  const shots = useScrollProgress<HTMLDivElement>("enter");
+  return (
+    <article className={`case ${c.dark ? "case-dark" : "case-light"} ${flip ? "flip" : ""}`} data-reveal>
+      <span className="case-num" aria-hidden="true">{c.n}</span>
+      <div className="case-text">
+        <p className="meta"><Star className="h-3 w-3" />{c.n} · {c.kind}</p>
+        <h3 className="text-[clamp(36px,4.4vw,58px)] font-extrabold leading-[1] tracking-[-0.04em]">
+          {c.name} {c.badge ? <span className="badge">{c.badge}</span> : null}
+        </h3>
+        <p className="mb-6 mt-4 text-[19px] opacity-85">{c.what}</p>
+        <ul className="points">
+          {c.points.map((p, i) => (
+            <li key={p} style={{ ["--reveal-delay" as string]: `${120 + i * 60}ms` }} data-reveal>
+              <Star className="h-3 w-3 shrink-0 translate-y-[7px]" />
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+        <a className="go" href={c.url} target="_blank" rel="noopener">{c.linkText}</a>
+        <p className="hint">
+          <Star className="h-2.5 w-2.5" />
+          <span className="mouse">Pasa el ratón por la captura para recorrer la web</span>
+          <span className="touch">Toca la captura para recorrer la web</span>
+        </p>
+      </div>
+      <div ref={shots} className="shots">
+        <div className="win">
+          <div className="bar"><i /><i /><i /><span>{c.domain}</span></div>
+          <div
+            className="screen"
+            role="img"
+            aria-label={`Web de ${c.name} entera`}
+            tabIndex={0}
+            style={{ backgroundImage: `url(${c.full})`, ["--dur" as string]: c.dur }}
+          />
+        </div>
+        <div className="phone"><img src={c.mobile} alt={`Web de ${c.name} en el móvil`} width={488} height={900} loading="lazy" /></div>
+      </div>
+    </article>
+  );
+}

@@ -1,0 +1,102 @@
+export const WHATSAPP =
+  "https://wa.me/34640776863?text=Hola%2C%20me%20interesa%20una%20web%20para%20mi%20negocio";
+export const EMAIL = "raudy.web@gmail.com";
+
+export type Case = {
+  n: string;
+  kind: string;
+  name: string;
+  badge?: string;
+  what: string;
+  points: string[];
+  url: string;
+  linkText: string;
+  domain: string;
+  full: string;
+  mobile: string;
+  dur: string;
+  dark: boolean;
+};
+
+export const CASES: Case[] = [
+  {
+    n: "01",
+    kind: "Cafetería · Vilanova i la Geltrú",
+    name: "Restart Brunch & Coffee",
+    what: "Café de especialidad, brunch y repostería sin gluten junto a la Plaça de la Vila.",
+    points: [
+      "Web en cuatro idiomas: castellano, catalán, inglés y francés.",
+      "Aviso en directo de si está abierto y a qué hora cierra.",
+      "Taller barista, café en grano y la carta, cada cosa a un toque.",
+      "Enlace directo a sus más de 300 reseñas de Google.",
+    ],
+    url: "https://www.restartbrunchcoffee.com",
+    linkText: "Ver la web",
+    domain: "restartbrunchcoffee.com",
+    full: "/img/restart-full.jpg",
+    mobile: "/img/restart-movil.jpg",
+    dur: "9s",
+    dark: true,
+  },
+  {
+    n: "02",
+    kind: "Tienda online · velas e inciensos",
+    name: "Senda",
+    what: "Velas de miel, inciensos y porta inciensos, con envío a toda la península.",
+    points: [
+      "Tienda completa: catálogo, carrito y pago seguro.",
+      "Kit de Navidad destacado en portada, con sus pasos de uso.",
+      "Colecciones por tipo de producto y precio «desde».",
+      "Reseñas por producto y boletín para su comunidad.",
+    ],
+    url: "https://sendaoficial.com",
+    linkText: "Ver la tienda",
+    domain: "sendaoficial.com",
+    full: "/img/senda-full.jpg",
+    mobile: "/img/senda-movil.jpg",
+    dur: "5s",
+    dark: false,
+  },
+  {
+    n: "03",
+    kind: "Centro de terapias · Sant Boi de Llobregat",
+    name: "Ataraxia",
+    badge: "Propuesta",
+    what: "Masajes, reiki, flores de Bach y sonoterapia, solo con cita previa.",
+    points: [
+      "En el móvil, WhatsApp, Llamar y Cómo llegar siempre a mano.",
+      "Horario día a día, con mañanas y tardes separadas.",
+      "Tarjeta regalo que se pide con un mensaje.",
+      "El mapa de Google solo se carga si el visitante lo pide.",
+    ],
+    url: "https://diseno-referencia.ataraxia-4be.pages.dev",
+    linkText: "Ver la propuesta",
+    domain: "Ataraxia · Sant Boi",
+    full: "/img/ataraxia-full.jpg",
+    mobile: "/img/ataraxia-movil.jpg",
+    dur: "7s",
+    dark: true,
+  },
+];
+
+export const PRICES = [
+  { name: "Web sencilla", amount: "390 €", tax: "desde · + IVA", desc: "Una página con 1 a 3 secciones: quiénes sois, qué ofrecéis, horario y cómo llegar." },
+  { name: "Web completa", amount: "690–890 €", tax: "+ IVA", desc: "De 4 a 5 páginas: carta o servicios, galería, sobre vosotros y contacto." },
+  { name: "Mantenimiento", amount: "29 €", tax: "al mes · + IVA", desc: "Cambios de horario, carta, precios y fotos cuando los necesites." },
+];
+
+export const STEPS = [
+  { t: "Nos cuentas tu negocio", d: "Por WhatsApp: qué vendes, a quién y qué quieres que hagan al entrar." },
+  { t: "Te pasamos precio", d: "Cerrado, con lo que incluye, antes de tocar nada." },
+  { t: "Hacemos la web", d: "Con tus fotos y tus textos. La revisas en el móvil antes de publicarla." },
+  { t: "La mantenemos", d: "Nos escribes un cambio y lo hacemos. Cada mes te contamos qué hemos tocado." },
+];
+
+export const FACTS = [
+  ["Vilanova i la Geltrú", "de aquí"],
+  ["Un solo canal", "WhatsApp"],
+  ["Precio cerrado", "antes de empezar"],
+  ["Dominio a tu nombre", "siempre tuyo"],
+  ["Tus fotos", "nada de catálogo"],
+  ["Cambios", "cuando los necesites"],
+];
