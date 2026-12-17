@@ -3,6 +3,7 @@ import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Marquee from "../components/Marquee";
 import Works from "../components/Works";
+import MobileBar from "../components/MobileBar";
 import Star from "../components/Star";
 import { PRICES, STEPS, WHATSAPP, EMAIL, wa } from "../data";
 import { useReveal, useScrollProgress } from "../motion";
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <>
       <Intro />
+      <a className="skip" href="#trabajos">Saltar a los trabajos</a>
       <Header />
       <main>
         <Hero />
@@ -128,6 +130,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      <MobileBar />
     </>
   );
 }
